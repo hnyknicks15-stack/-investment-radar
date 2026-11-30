@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07172d">
+<title>CHAPPY Investment Radar</title>
+<style>
+:root{--bg:#07172d;--panel:#102744;--panel2:#0c2039;--line:#294765;--txt:#f3f7ff;--muted:#9eb3cc;--green:#57df91;--red:#ff7d85;--amber:#ffc96b;--cyan:#69c8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#16395d 0,#07172d 46%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:18px 14px 36px}
+.wrap{max-width:960px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.brand{display:flex;align-items:center;gap:11px}.bot{font-size:32px}.brand h1{font-size:19px;line-height:1.05;margin:0;letter-spacing:.2px}.brand small{color:var(--muted);font-size:10px}.stamp{text-align:right;font-size:11px;color:var(--muted)}.stamp b{display:block;color:#dcecff;border:1px solid #6b91b9;border-radius:10px;padding:6px 9px;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:11px}.card{background:linear-gradient(145deg,rgba(20,49,80,.97),rgba(10,30,54,.98));border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 8px 22px #0003;min-width:0}.wide{grid-column:1/-1}.section{font-size:14px;font-weight:750;margin:0 0 11px;display:flex;align-items:center;gap:8px}.sub{color:var(--muted);font-size:10px;font-weight:500}.hero{background:linear-gradient(110deg,#173b5d,#142b4c 60%,#253d60);position:relative;overflow:hidden}.hero:after{content:"↗";position:absolute;right:20px;bottom:-18px;font-size:100px;color:#57df9120;font-weight:900}.hero .state{font-size:26px;font-weight:850;margin:2px 0 5px}.hero p{font-size:12px;color:#d5e3f5;line-height:1.55;margin:0;max-width:85%}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.muted{color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid #426586;background:#183b5e;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700}.chip.hot{background:#472b53;border-color:#a45c9c;color:#ffd9f7}.chip.warn{background:#473b26;border-color:#a8874d;color:#ffe0a1}.chip.up:after{content:" ↗";color:var(--green)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#091d34;border:1px solid #203f60;border-radius:12px;padding:10px}.metric .name{font-size:11px;color:var(--muted)}.metric .value{font-size:18px;font-weight:800;margin:3px 0}.metric .delta{font-size:11px;font-weight:700}.spark{width:100%;height:26px;margin-top:5px}.spark polyline{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.news{display:flex;gap:9px;padding:9px 0;border-top:1px solid #29435f;align-items:flex-start}.news:first-of-type{border-top:0;padding-top:0}.rank{font-size:11px;font-weight:900;border-radius:6px;padding:4px 7px;background:#763f4b;color:#ffe3e6;flex:none}.rank.b{background:#69552b;color:#ffe6a8}.news strong{display:block;font-size:12px;line-height:1.4}.news small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #29435f;font-size:11px}.row:first-of-type{border-top:0}.row b{font-size:12px}.pill{border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800;background:#194d3d;color:#8df0b7;white-space:nowrap}.pill.watch{background:#574322;color:#ffdc91}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.step{background:#0a1e35;border:1px solid #2a4b6b;border-radius:11px;padding:10px 5px;text-align:center;position:relative}.step:not(:last-child):after{content:"›";position:absolute;right:-8px;top:36%;z-index:2;color:#a9d7ff;font-size:19px;font-weight:900}.step i{font-style:normal;font-size:20px}.step b{display:block;font-size:11px;margin:4px 0}.step small{font-size:9px;color:var(--muted);line-height:1.35;display:block}.footer{font-size:10px;color:var(--muted);line-height:1.5;margin-top:12px}.tabs{display:flex;gap:6px;margin:0 0 12px}.tab{border:1px solid #365573;color:#c5d6e9;background:#102944;border-radius:9px;padding:7px 11px;font-size:11px}.tab.active{background:#28618c;color:white;border-color:#69b5ec}.view{display:none}.view.active{display:block}.note{border-left:3px solid var(--cyan);padding:8px 10px;background:#0a1e35;border-radius:0 9px 9px 0;font-size:11px;line-height:1.5}.disclaimer{font-size:9px;color:#8da4be;margin-top:14px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.brand h1{font-size:17px}.stamp{font-size:10px}.flow{gap:4px}.step{padding:8px 3px}.step small{font-size:8px}.hero .state{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="bot">🤖</div><div><h1>CHAPPY<br>Investment Radar</h1><small>世界の動きと投資をつなぐ</small></div></div>
+ <div class="stamp"><b>朝のマーケット画面</b>試作版｜2026.11.30</div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-view="today">今日の概況</button>
+ <button class="tab" data-view="themes">注目テーマ</button>
+ <button class="tab" data-view="stocks">注目銘柄</button>
+</nav>
+<section id="today" class="view active">
+<div class="grid">
+ <article class="card hero">
+  <h2 class="section">☀️ 今日の相場サマリー</h2>
+  <div class="state">日本株：<span class="green">やや強気</span></div>
+  <p>米国株とAI投資への期待が追い風。一方、金利・政策・為替の変化には注意。<br><span class="muted">※以下は画面構成確認用のサンプルコメント</span></p>
+ </article>
+ <article class="card">
+  <h2 class="section">🔥 注目キーワード <span class="sub">今週のテーマ</span></h2>
+  <div class="chips"><span class="chip hot up">AI・データセンター</span><span class="chip hot up">半導体・HBM</span><span class="chip warn">ナフサ・化学</span><span class="chip warn">レアアース</span><span class="chip">経済安全保障</span><span class="chip">MLCC</span></div>
+ </article>
+ <article class="card">
+  <h2 class="section">📊 マーケット NOW <span class="sub">表示例・前日比</span></h2>
+  <div class="metrics">
+   <div class="metric"><div class="name">🇯🇵 日経平均</div><div class="value">—</div><div class="delta muted">最新値取得前</div><svg class="spark" viewBox="0 0 100 26"><polyline points="1,21 15,17 27,20 40,11 52,15 67,7 82,10 99,2"/></svg></div>
+   <div class="metric"><div class="name">🇺🇸 NASDAQ</div><div class="value">—</div><div class="delta muted">最新値取得前</div><svg class="spark" viewBox="0 0 100 26"><polyline points="1,20 15,15 27,18 40,12 52,14 67,8 82,10 99,3"/></svg></div>
+   <div class="metric"><div class="name">🧠 SOX 半導体</div><div class="value">—</div><div class="delta muted">最新値取得前</div><svg class="spark" viewBox="0 0 100 26"><polyline points="1,22 15,19 27,14 40,17 52,9 67,12 82,5 99,2"/></svg></div>
+   <div class="metric"><div class="name">💱 USD / JPY</div><div class="value">—</div><div class="delta muted">最新値取得前</div><svg class="spark" viewBox="0 0 100 26"><polyline points="1,7 15,11 27,9 40,15 52,12 67,17 82,13 99,20"/></svg></div>
+  </div>
+  <div class="footer">実データ連携前のため、数値は未接続。グラフもレイアウト見本。</div>
+ </article>
+ <article class="card">
+  <h2 class="section">📰 重要ニュース TOP 5</h2>
+  <div class="news"><span class="rank">A</span><div><strong>AIインフラ投資・データセンター支援</strong><small>政策 → 設備投資 → 半導体・電子部品需要</small></div></div>
+  <div class="news"><span class="rank">A</span><div><strong>レアアースの輸出管理・供給網</strong><small>中国の政策動向と代替調達の進展を確認</small></div></div>
+  <div class="news"><span class="rank b">B</span><div><strong>ナフサ価格と化学メーカーの採算</strong><small>原料コスト・製品価格への転嫁を追跡</small></div></div>
+  <div class="news"><span class="rank b">B</span><div><strong>GDP・物価・雇用などマクロ指標</strong><small>景気の強さと金利見通しへの波及を整理</small></div></div>
+  <div class="news"><span class="rank b">B</span><div><strong>日銀・FRBの政策見通し</strong><small>金利・為替・株式バリュエーションへの影響</small></div></div>
+ </article>
+ <article class="card">
+  <h2 class="section">🌐 マクロ・政策の現在地</h2>
+  <div class="row"><span>GDP成長率</span><b class="muted">最新発表値を取得</b></div>
+  <div class="row"><span>物価・CPI</span><b class="muted">最新発表値を取得</b></div>
+  <div class="row"><span>政策金利（日銀・FRB）</span><b class="muted">最新値を取得</b></div>
+  <div class="row"><span>財政・関税・産業政策</span><b class="amber">重要発表を監視</b></div>
+ </article>
+ <article class="card">
+  <h2 class="section">🏭 産業トレンド</h2>
+  <div class="row"><span>🧠 半導体・HBM</span><span class="pill">需要・投資を追跡</span></div>
+  <div class="row"><span>🖥️ データセンター</span><span class="pill">設備投資を追跡</span></div>
+  <div class="row"><span>⚗️ 化学・ナフサ</span><span class="pill watch">原料価格を監視</span></div>
+  <div class="row"><span>🧲 レアアース</span><span class="pill watch">供給リスクを監視</span></div>
+ </article>
+ <article class="card wide">
+  <h2 class="section">🧭 ニュースを投資判断につなぐ</h2>
+  <div class="flow">
+   <div class="step"><i>🏛️</i><b>政策</b><small>予算・規制・関税</small></div>
+   <div class="step"><i>🌍</i><b>経済</b><small>GDP・物価・金利</small></div>
+   <div class="step"><i>🏭</i><b>産業</b><small>需要・供給・投資</small></div>
+   <div class="step"><i>🏢</i><b>企業</b><small>売上・利益・競争力</small></div>
+   <div class="step"><i>📈</i><b>株価</b><small>織り込みとリスク</small></div>
+  </div>
+ </article>
+</div></section>
+<section id="themes" class="view">
+ <div class="grid">
+  <article class="card wide"><h2 class="section">🔥 テーマ・キーワードレーダー</h2><div class="chips"><span class="chip hot">AIサーバー</span><span class="chip hot">HBM</span><span class="chip">先端パッケージ</span><span class="chip">光通信</span><span class="chip">電源・冷却</span><span class="chip warn">ナフサ</span><span class="chip warn">レアアース</span><span class="chip">経済安全保障</span><span class="chip">MLCC</span><span class="chip">中国景気</span><span class="chip">米国関税</span><span class="chip">設備投資</span></div></article>
+  <article class="card"><h2 class="section">🔎 追跡する観点</h2><div class="row"><span>需要</span><b>受注・稼働率・設備投資</b></div><div class="row"><span>供給</span><b>生産能力・在庫・輸出規制</b></div><div class="row"><span>価格</span><b>原料・製品・市況</b></div><div class="row"><span>政策</span><b>補助金・関税・規制</b></div></article>
+  <article class="card"><h2 class="section">💡 分析のルール</h2><div class="note">ニュースの見出しだけで判断せず、一次情報・発表日・影響経路を確認。短期の材料と中長期の構造変化を分けて評価する。</div></article>
+ </div>
+</section>
+<section id="stocks" class="view">
+ <div class="grid">
+  <article class="card wide"><h2 class="section">🎯 注目銘柄ウォッチ</h2>
+   <div class="row"><span><b>双日</b><br><small class="muted">資源・非鉄金属・商社事業</small></span><span class="pill watch">材料確認待ち</span></div>
+   <div class="row"><span><b>信越化学</b><br><small class="muted">半導体材料・塩ビ・原料コスト</small></span><span class="pill watch">材料確認待ち</span></div>
+   <div class="row"><span><b>村田製作所</b><br><small class="muted">MLCC・AIサーバー・電子部品</small></span><span class="pill watch">材料確認待ち</span></div>
+  </article>
+  <article class="card wide"><h2 class="section">🧩 銘柄別に見るべきこと</h2><div class="note">株価の方向だけでなく、ニュースが売上・利益率・受注・競争環境のどこに効くかを確認。影響が不明確な場合は「判断保留」とする。</div></article>
+ </div>
+</section>
+<p class="disclaimer">プロトタイプです。株価・ニュース・経済指標はまだリアルタイム接続されていません。投資判断の推奨ではありません。</p>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.view).classList.add('active');
+}));
+</script>
+</body></html>
